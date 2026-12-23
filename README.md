@@ -8,9 +8,33 @@ internet, login or administrator rights.
 
 ## Download
 
-**[Download the latest installer](https://github.com/agarwaljay716/AnyMD-Desktop/releases/latest)**, run it, then right-click a file. You do not need Python or the build steps below.
+[![Download AnyMD for Windows](docs/download-button.svg)](https://github.com/agarwaljay716/AnyMD-Desktop/releases/latest/download/AnyMD-Setup-1.0.0.exe)
 
-On Windows 11 the menu entry is under **Show more options**. The installer is not signed, so Windows SmartScreen may warn you.
+**New to GitHub?** You only need the green button above. You do not need an account, and you can ignore the files and code on this page.
+
+The pictures below are simple illustrations, so your screen may look a little different.
+
+### Step 1: Run the file you downloaded
+
+If your browser says the file is not commonly downloaded, choose **Keep**.
+
+![Double-click AnyMD-Setup-1.0.0.exe in the Downloads folder](docs/step-1-run.svg)
+
+### Step 2: Allow it to run
+
+The installer is not signed, so Windows may warn you. Continue only if you downloaded it from this page.
+
+![Click More info, then Run anyway](docs/step-2-windows-warning.svg)
+
+Then follow the installer until it finishes.
+
+### Step 3: Convert a file
+
+![Right-click a file, choose Show more options, then Convert to Markdown with AnyMD](docs/step-3-convert.svg)
+
+### Step 4: Paste
+
+![Press Ctrl and V to paste the Markdown](docs/step-4-paste.svg)
 
 ## How it works
 
