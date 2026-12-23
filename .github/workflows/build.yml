@@ -1,0 +1,80 @@
+name: Build Windows installer
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: Test and build
+        shell: cmd
+        run: call build.bat
+
+      - name: Install, check the menu entries and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $types = 'pdf', 'docx', 'pptx', 'txt', 'png', 'jpg', 'jpeg'
+          $base = 'HKCU:\Software\Classes\SystemFileAssociations'
+          $app = "$env:LOCALAPPDATA\Programs\AnyMD"
+
+          $setup = (Get-ChildItem release\AnyMD-Setup-*.exe).FullName
+          $process = Start-Process $setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Setup failed: $($process.ExitCode)" }
+
+          foreach ($type in $types) {
+            $command = (Get-Item "$base\.$type\shell\AnyMD\command").GetValue('')
+            if ($command -ne "`"$app\AnyMD.exe`" `"%1`"") { throw "Wrong command for ${type}: $command" }
+          }
+
+          $report = "$env:RUNNER_TEMP\installed self-test.txt"
+          $process = Start-Process "$app\AnyMD.exe" "--self-test `"$report`"" -Wait -PassThru
+          Get-Content $report
+          if ($process.ExitCode -ne 0) { throw 'The installed program failed its self-test' }
+
+          Start-Process "$app\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+          foreach ($attempt in 1..30) {
+            if (-not (Test-Path "$app\AnyMD.exe")) { break }
+            Start-Sleep 1
+          }
+          foreach ($type in $types) {
+            if (Test-Path "$base\.$type\shell\AnyMD") { throw "The .$type entry was not removed" }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnyMD-Setup
+          path: release/AnyMD-Setup-*.exe
+          if-no-files-found: error
+
+  windows-11-menu:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the unsigned package
+        shell: pwsh
+        run: ./win11-menu/build-menu.ps1 -SkipSigning
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnyMD-Windows-11-menu-UNSIGNED
+          path: win11-menu/out/*
+          if-no-files-found: error

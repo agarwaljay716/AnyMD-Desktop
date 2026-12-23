@@ -1,0 +1,62 @@
+altgraph==0.17.5
+    # via pyinstaller
+certifi==2026.11.20
+    # via requests
+charset-normalizer==3.5.3
+    # via requests
+colorama==0.4.6
+    # via pytest
+idna==3.22
+    # via requests
+iniconfig==2.3.1
+    # via pytest
+lxml==6.2.1
+    # via
+    #   -r requirements.in
+    #   python-docx
+    #   python-pptx
+packaging==26.4
+    # via
+    #   pyinstaller
+    #   pyinstaller-hooks-contrib
+    #   pytest
+pefile==2024.8.26
+    # via pyinstaller
+pillow==13.0.0
+    # via
+    #   -r requirements.in
+    #   python-pptx
+pluggy==1.7.0
+    # via pytest
+pygments==2.21.1
+    # via pytest
+pyinstaller==6.22.3
+    # via -r requirements-dev.in
+pyinstaller-hooks-contrib==2026.11
+    # via pyinstaller
+pymupdf==1.28.2
+    # via -r requirements.in
+pytest==9.2.0
+    # via -r requirements-dev.in
+python-docx==1.2.0
+    # via -r requirements.in
+python-pptx==1.0.2
+    # via -r requirements.in
+pywin32-ctypes==0.2.3
+    # via pyinstaller
+regex==2026.12.19
+    # via tiktoken
+requests==2.34.2
+    # via tiktoken
+setuptools==84.2.1
+    # via pyinstaller
+tiktoken==0.14.0
+    # via -r requirements.in
+typing-extensions==4.16.0
+    # via
+    #   python-docx
+    #   python-pptx
+urllib3==2.8.1
+    # via requests
+xlsxwriter==3.3.7
+    # via python-pptx

@@ -1,0 +1,9 @@
+.venv/
+.tools/
+.pytest_cache/
+__pycache__/
+build/
+dist/
+release/
+win11-menu/out/
+*.pfx

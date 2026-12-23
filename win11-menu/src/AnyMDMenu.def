@@ -1,0 +1,4 @@
+LIBRARY AnyMDMenu
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow   PRIVATE

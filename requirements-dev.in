@@ -1,0 +1,4 @@
+# Tools for testing and building.
+-r requirements.in
+pytest==9.2.0
+pyinstaller==6.22.3
