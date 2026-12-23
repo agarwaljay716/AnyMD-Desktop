@@ -6,10 +6,41 @@ Right-click a file, choose **Convert to Markdown with AnyMD**, and you get a
 It works with PDF, DOCX, PPTX and TXT on 64-bit Windows 10 and 11. It needs no
 internet, login or administrator rights.
 
-> **Status:** this source code has not been run, tested or built yet, and there
-> is no finished installer in this ZIP. `build.bat` runs all tests before it
-> makes the installer, so a problem will show up there and not on the PC of the
-> person you share it with.
+## Download
+
+**[Download the latest installer](https://github.com/agarwaljay716/AnyMD-Desktop/releases/latest)**, run it, then right-click a file. You do not need Python or the build steps below.
+
+On Windows 11 the menu entry is under **Show more options**. The installer is not signed, so Windows SmartScreen may warn you.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Right-click one or more files] --> B[Convert to Markdown with AnyMD]
+    B --> C{File type}
+    C -->|PDF| D[Read text, OCR scanned pages]
+    C -->|DOCX, PPTX, TXT| E[Read document content]
+    D --> F{Conversion mode}
+    E --> F
+    F -->|Standard| G[Markdown]
+    F -->|Smart Optimization| H[Remove artifacts and extra spacing]
+    H --> G
+    G --> I[Save .md file]
+    I --> J{Auto-copy on?}
+    J -->|Yes| K[Copy to clipboard]
+    J -->|No| L[Show result message]
+    K --> L
+```
+
+When several files are selected:
+
+```mermaid
+flowchart LR
+    A[Selected files] --> B[First instance collects all paths]
+    B --> C[One worker converts them]
+    C --> D[One .md file for each]
+    C --> E[One combined clipboard copy]
+```
 
 ## 1. Build the installer
 
