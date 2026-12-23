@@ -18,8 +18,7 @@
 static const CLSID CLSID_AnyMDMenu = {
     0x7c6ade14, 0x5669, 0x4622, {0x88, 0x90, 0xd2, 0x4e, 0xfa, 0x72, 0xfd, 0xac}};
 
-static const wchar_t* const kSupported[] = {L".pdf", L".docx", L".pptx", L".txt",
-                                            L".png", L".jpg",  L".jpeg"};
+static const wchar_t* const kSupported[] = {L".pdf", L".docx", L".pptx", L".txt"};
 
 static HMODULE g_module = nullptr;
 static std::atomic<long> g_references{0};

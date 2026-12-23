@@ -33,7 +33,6 @@ This is a summary, not legal advice.
 | tiktoken and the cl100k_base vocabulary | 0.14.0 | MIT |
 | regex | 2026.12.19 | Apache 2.0 and CNRI Python |
 | lxml, with libxml2 and libxslt | 6.2.1 | BSD 3-Clause and MIT |
-| Pillow | 13.0.0 | MIT-CMU |
 | XlsxWriter | 3.3.7 | BSD 2-Clause |
 | typing_extensions | 4.16.0 | PSF 2.0 |
 | Python | 3.12 | PSF 2.0 |

@@ -1,4 +1,4 @@
-certifi==2026.11.20
+﻿certifi==2026.11.20
     # via requests
 charset-normalizer==3.5.3
     # via requests
@@ -9,7 +9,6 @@ lxml==6.2.1
     #   -r requirements.in
     #   python-docx
     #   python-pptx
-pillow==13.0.0
     # via
     #   -r requirements.in
     #   python-pptx

@@ -22,7 +22,7 @@ def test_missing(folder):
         convert(folder / "gone.txt")
 
 
-@pytest.mark.parametrize("extension", ["pdf", "docx", "pptx", "txt", "png", "jpg"])
+@pytest.mark.parametrize("extension", ["pdf", "docx", "pptx", "txt"])
 def test_empty(folder, extension):
     source = folder / f"empty.{extension}"
     source.touch()

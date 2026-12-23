@@ -1,4 +1,4 @@
-altgraph==0.17.5
+﻿altgraph==0.17.5
     # via pyinstaller
 certifi==2026.11.20
     # via requests
@@ -22,7 +22,6 @@ packaging==26.4
     #   pytest
 pefile==2024.8.26
     # via pyinstaller
-pillow==13.0.0
     # via
     #   -r requirements.in
     #   python-pptx

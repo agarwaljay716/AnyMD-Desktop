@@ -3,8 +3,8 @@
 Right-click a file, choose **Convert to Markdown with AnyMD**, and you get a
 `.md` file next to the original. The Markdown is also on your clipboard.
 
-It works with PDF, DOCX, PPTX, TXT, PNG, JPG and JPEG, on 64-bit Windows 10 and
-11. It needs no internet, login or administrator rights.
+It works with PDF, DOCX, PPTX and TXT on 64-bit Windows 10 and 11. It needs no
+internet, login or administrator rights.
 
 > **Status:** this source code has not been run, tested or built yet, and there
 > is no finished installer in this ZIP. `build.bat` runs all tests before it
@@ -78,7 +78,7 @@ damaged and password-protected files, and multiple selection.
 
 The automatic tests cannot click in Explorer, so check this by hand once:
 
-- [ ] One PDF, DOCX, PPTX, TXT, PNG and JPG each
+- [ ] One PDF, DOCX, PPTX and TXT each
 - [ ] A file with spaces and Hindi letters in its name
 - [ ] 20 files selected at once give one message and one combined copy
 - [ ] Converting the same file twice gives `name.md` and `name (2).md`
@@ -114,7 +114,7 @@ are in [win11-menu/README.md](win11-menu/README.md).
 - **No web app code:** the AnyMD ZIP was not attached, so the converters,
   optimizer and token counter are new.
 - **OCR:** PyMuPDF already contains the Tesseract engine. Only its English data
-  file is added, which keeps the installer small.
+  file is added, which keeps the installer small. Scanned PDFs still use it.
 - **Tokens:** "before" is the plain text of the source and "after" is the final
   Markdown. Headings, tables and links add characters, so "after" can be higher.
 - **Existing files:** `name (2).md`, `name (3).md` and so on are used.

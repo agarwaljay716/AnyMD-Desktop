@@ -19,7 +19,6 @@ def run_self_test(report: Path) -> int:
         ("DOCX", _check_docx),
         ("PPTX", _check_pptx),
         ("PDF", _check_pdf),
-        ("PNG with OCR", _check_ocr),
         ("Worker process", _check_worker),
     ]
     lines = [f"AnyMD {VERSION} self-test"]
@@ -94,15 +93,6 @@ def _sample_pdf(folder: Path) -> Path:
 def _check_pdf(folder: Path) -> None:
     result = convert_file(str(_sample_pdf(folder)), MODE_SMART)
     _expect(result.markdown, "# Annual Report", "normal body text")
-
-
-def _check_ocr(folder: Path) -> None:
-    import pymupdf
-
-    image = folder / "scan.png"
-    with pymupdf.open(str(_sample_pdf(folder))) as document:
-        document[0].get_pixmap(dpi=200).save(str(image))
-    _expect(convert_file(str(image), MODE_SMART).markdown, "Annual Report", "body text")
 
 
 def _check_worker(folder: Path) -> None:

@@ -82,27 +82,6 @@ Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.txt\shell\AnyMD"; 
 Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.txt\shell\AnyMD"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
 Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.txt\shell\AnyMD\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
 
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.png"; Flags: uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.png\shell"; Flags: uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\AnyMD"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to Markdown with AnyMD"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\AnyMD"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#AppExe}"",0"
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\AnyMD"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\AnyMD\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
-
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpg"; Flags: uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell"; Flags: uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\AnyMD"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to Markdown with AnyMD"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\AnyMD"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#AppExe}"",0"
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\AnyMD"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\AnyMD\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
-
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpeg"; Flags: uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell"; Flags: uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\AnyMD"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to Markdown with AnyMD"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\AnyMD"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#AppExe}"",0"
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\AnyMD"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\AnyMD\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
-
 [Run]
 Filename: "{app}\{#AppExe}"; Parameters: "--settings"; Description: "Open AnyMD Settings"; Flags: nowait postinstall skipifsilent unchecked
 

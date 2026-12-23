@@ -25,9 +25,6 @@ _MODULES = {
     ".docx": "docx",
     ".pptx": "pptx",
     ".txt": "text",
-    ".png": "image",
-    ".jpg": "image",
-    ".jpeg": "image",
 }
 SUPPORTED_EXTENSIONS = tuple(_MODULES)
 
