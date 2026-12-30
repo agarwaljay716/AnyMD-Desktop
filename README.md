@@ -1,17 +1,16 @@
-# AnyMD Web
+# AnyMD
 
-AnyMD Web is a browser-based document converter that turns supported files into clean, editable Markdown. Drop in files, review the result, make quick edits, and download Markdown as a single file, a ZIP, or one combined document.
+AnyMD is a desktop app for converting supported files into clean, editable Markdown. Open the app, drop in files, review the result, make quick edits, and export Markdown as a single file, a ZIP, or one combined document.
 
-Everything runs locally in your browser. Your files are never uploaded.
-
-> Looking for the Windows right-click desktop app (PDF/DOCX/PPTX/TXT with OCR support)? See [AnyMD Desktop](https://github.com/agarwaljay716/AnyMD-Desktop). This repository is the web converter and does not modify the desktop app.
+Conversion runs locally on your device. Your files are never uploaded.
 
 ## Features
 
-- **Local-only conversion** – files are read and converted in the browser tab; no account, API key, or upload required.
+- **Local-only conversion** – files are read and converted on your machine; no account, API key, or upload required.
+- **Desktop app workflow** – run AnyMD as a Windows desktop app (Electron) instead of using a web converter.
 - **Batch conversion** – add multiple files at once (up to 100 files per batch, 50 MB per file).
 - **Preview and edit** – inspect rendered Markdown, switch to the raw editor, copy, reset edits, or reconvert.
-- **Flexible export** – download a single `.md` file, download all converted files as `anymd-markdown.zip`, or merge successful results into one combined Markdown document.
+- **Flexible export** – download a single `.md` file, export all converted files as `anymd-markdown.zip`, or merge successful results into one combined Markdown document.
 - **Safe handling** – file contents are validated (not just extensions), ZIP-based formats are checked for unsafe paths/zip-bomb limits, HTML/scripts are sanitized, and output names are normalized.
 - **Honest output** – unsupported or unconvertible content (images, charts, footnotes, DRM, etc.) is reported with notes instead of guessed text.
 
@@ -31,10 +30,10 @@ Everything runs locally in your browser. Your files are never uploaded.
 
 | Format | Reason |
 | --- | --- |
-| PDF | Use [AnyMD Desktop](https://github.com/agarwaljay716/AnyMD-Desktop), which includes layout analysis and OCR. |
+| PDF | PDF layout/OCR is not included in this app build yet. |
 | PNG, JPG, WEBP, BMP, TIFF, GIF, SVG | Image conversion needs an OCR engine, which is not bundled yet. |
 | DOC, PPT, XLS | Legacy binary Office formats. Save as DOCX, PPTX, or XLSX first. |
-| MOBI, AZW3, FB2, MSG | No reliable in-browser parser has been integrated yet. |
+| MOBI, AZW3, FB2, MSG | No reliable parser has been integrated yet. |
 | MP3, WAV, MP4, MKV and other audio/video | Needs speech-to-text. A transcription interface exists, but no engine is bundled. |
 
 ## Known limitations
@@ -57,25 +56,45 @@ Everything runs locally in your browser. Your files are never uploaded.
 
 ### Tech stack
 
+- Electron (desktop shell)
 - React 19 + TypeScript
 - Vite
 - Tailwind CSS
-- Browser-side parsing libraries (`mammoth`, `jszip`, `turndown`, `react-markdown`)
+- Local parsing libraries (`mammoth`, `jszip`, `turndown`, `react-markdown`)
 
-### Commands
+### Install
 
 ```bash
 npm install
-npm run dev                 # start local dev server
-npm run build               # production build -> dist/
-npm run preview             # preview production build
-npx vitest run              # run tests
-npx tsc --noEmit            # type check
+```
+
+### Run
+
+```bash
+npm run dev          # run the Vite UI in the browser (dev only)
+npm run app:dev      # run Vite + Electron desktop app in development
+npm run app:start    # build UI and launch Electron
+```
+
+### Build
+
+```bash
+npm run build        # build the UI into dist/
+npm run app:pack     # build unpacked desktop app (electron-builder --dir)
+npm run app:dist     # build Windows installer (NSIS)
+```
+
+### Tests / checks
+
+```bash
+npx vitest run
+npx tsc --noEmit
 ```
 
 ## Project structure
 
 ```text
+electron/       Electron main/preload process
 src/
   components/   UI (converter, preview, format guide)
   engine/       conversion pipeline and format converters
@@ -86,16 +105,8 @@ The conversion engine follows a simple pipeline: identify format -> validate con
 
 ## Privacy and safety
 
-- Conversion runs on-device in the browser.
+- Conversion runs on-device.
 - The app does not upload your files.
 - Code/data files are converted as quoted content (not executed).
 - HTML is sanitized; remote images are not loaded by the preview.
 - ZIP archives are inspected with size/entry/path safety checks.
-
-## Related project
-
-- **AnyMD Desktop (Windows):** https://github.com/agarwaljay716/AnyMD-Desktop
-  - Right-click Explorer integration
-  - PDF/DOCX/PPTX/TXT conversion
-  - OCR for scanned PDFs
-  - Offline desktop workflow

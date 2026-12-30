@@ -1,36 +1,76 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "anymd",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "AnyMD desktop app for converting documents to Markdown locally.",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "app:dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "app:start": "npm run build && electron .",
+    "app:pack": "npm run build && electron-builder --dir",
+    "app:dist": "npm run build && electron-builder --win nsis"
   },
   "dependencies": {
     "clsx": "2.1.1",
-    "jszip": "^3.10.2",
-    "mammoth": "^1.13.1",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.11.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "tailwind-merge": "3.4.0",
-    "turndown": "^7.2.5"
+    "turndown": "^7.2.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.17",
-    "@types/node": "22.19.17",
+    "@types/node": "^22.0.0",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@types/turndown": "^5.0.6",
     "@vitejs/plugin-react": "5.1.1",
-    "jsdom": "^29.1.1",
+    "concurrently": "^9.1.2",
+    "electron": "^36.2.0",
+    "electron-builder": "^26.0.12",
+    "jsdom": "^26.1.0",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
-    "vite": "7.3.7",
+    "vite": "7.2.4",
     "vite-plugin-singlefile": "2.3.0",
-    "vitest": "^4.1.12"
+    "vitest": "^3.2.4",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.anymd.app",
+    "productName": "AnyMD",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AnyMD"
+    }
   }
 }

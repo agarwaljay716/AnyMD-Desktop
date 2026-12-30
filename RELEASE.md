@@ -1,13 +1,14 @@
-# AnyMD Web Release Notes
+# AnyMD Release Notes
 
-This release packages the AnyMD browser converter as a local-first, privacy-friendly web app for converting supported files to Markdown.
+This release packages AnyMD as a local-first desktop app for converting supported files to Markdown.
 
 ## Highlights
 
-- **Browser-based conversion:** convert files to Markdown directly in the browser with no upload or account required.
+- **Desktop app:** AnyMD runs as an Electron desktop app for local file conversion.
+- **Local-only conversion:** files are converted on-device with no upload or account required.
 - **Batch workflow:** add multiple files, track conversion status, and process them in a queued flow.
 - **Preview + editing:** view rendered Markdown, edit the raw output, copy results, reset edits, or reconvert the original file.
-- **Export options:** download a single `.md`, download all converted results as a ZIP, or combine converted files into one Markdown document.
+- **Export options:** download a single `.md`, export all converted results as a ZIP, or combine converted files into one Markdown document.
 - **Safety-first handling:** validates file content, protects against unsafe ZIP paths/zip-bomb limits, sanitizes HTML, and uses safe output filenames.
 
 ## Supported in this release
@@ -22,7 +23,7 @@ This release packages the AnyMD browser converter as a local-first, privacy-frie
 
 ## Known limitations
 
-- PDF and image OCR are not included in the web converter (use [AnyMD Desktop](https://github.com/agarwaljay716/AnyMD-Desktop) for PDF/OCR workflows).
+- PDF and image OCR are not included in this build yet.
 - Legacy Office binaries (`.doc`, `.ppt`, `.xls`) must be saved as modern formats first.
 - Media transcription (audio/video) is not bundled.
 - RTF conversion is limited to basic text/paragraphs and bold/italic.
@@ -35,13 +36,12 @@ This release packages the AnyMD browser converter as a local-first, privacy-frie
 - Max batch size: 100 files
 - ZIP-based formats: max 20,000 entries / 300 MB expanded content
 
-## Verification
-
-Run the standard checks before publishing:
+## Build / verification
 
 ```bash
 npm install
 npx tsc --noEmit
 npx vitest run
 npm run build
+npm run app:dist
 ```

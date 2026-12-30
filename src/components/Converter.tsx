@@ -209,7 +209,7 @@ export default function Converter() {
           </button>
           . Up to {LIMITS.maxFiles} files, {LIMITS.maxFileBytes / 1024 / 1024} MB each.
         </p>
-        <p className="mt-3 text-xs text-slate-500">🔒 Everything runs in your browser. Your files are never uploaded.</p>
+        <p className="mt-3 text-xs text-slate-500">🔒 Everything runs locally on your device. Your files are never uploaded.</p>
         <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-slate-500">
           {CATEGORIES.map((c) => (
             <span key={c}>
