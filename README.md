@@ -6,6 +6,12 @@ Right-click a file, choose **Convert to Markdown with AnyMD**, and you get a
 It works with PDF, DOCX, PPTX and TXT on 64-bit Windows 10 and 11. It needs no
 internet, login or administrator rights.
 
+## System requirements
+
+- Windows 10 or Windows 11 (64-bit)
+- No Python, Node.js, or admin rights required
+- ~200 MB free disk space for installation (installer includes runtime and OCR data)
+
 ## Download
 
 [![Download AnyMD for Windows](docs/download-button.svg)](https://github.com/agarwaljay716/AnyMD-Desktop/releases/latest/download/AnyMD-Setup-1.0.0.exe)
@@ -109,9 +115,11 @@ To convert several files, select them all and right-click one of them. Each file
 gets its own `.md` file. The clipboard gets one combined document with a heading
 per file.
 
-### Settings
+### Open the app
 
-Open **AnyMD Settings** from the Start menu.
+Open **AnyMD Settings** from the Start menu. You can convert files by right-clicking them in File Explorer, or use **Choose files to convert...** inside the app to pick files with the standard Windows file dialog.
+
+### Settings
 
 | Setting | Choices |
 | --- | --- |
@@ -217,6 +225,14 @@ are in [win11-menu/README.md](win11-menu/README.md).
 | `win11-menu` | Optional Windows 11 main menu entry |
 | `tests` | Automatic tests |
 | `requirements*.txt` | Pinned packages, made from the `.in` files |
+
+## Privacy and security
+
+- Conversion runs locally on your computer. AnyMD does not upload your documents.
+- No account, API key, or internet connection is required for conversion.
+- AnyMD reads document content for conversion; it does not execute macros or embedded scripts.
+- Settings and logs are stored per-user in `%APPDATA%\AnyMD` and `%LOCALAPPDATA%\AnyMD\Logs`.
+- Uninstall removes the app, menu entries, settings, and logs. Converted Markdown files are not deleted.
 
 ## License
 

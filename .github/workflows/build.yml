@@ -30,7 +30,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $types = 'pdf', 'docx', 'pptx', 'txt', 'png', 'jpg', 'jpeg'
+          $types = 'pdf', 'docx', 'pptx', 'txt'
           $base = 'HKCU:\Software\Classes\SystemFileAssociations'
           $app = "$env:LOCALAPPDATA\Programs\AnyMD"
 
