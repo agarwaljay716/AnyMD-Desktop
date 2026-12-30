@@ -2,6 +2,19 @@
 
 All notable changes to AnyMD Desktop are documented in this file.
 
+## [1.1.0] - 2026-12-30
+
+### Added
+- In-app "Choose files to convert..." button (native Windows file picker, multi-select) for desktop use without right-click.
+- About section in settings window (version and GitHub repository link).
+
+### Changed
+- Bumped application/installer version metadata to 1.1.0.
+- Updated README for release/install clarity (system requirements, privacy/security, in-app conversion instructions).
+
+### Fixed
+- GitHub Actions Windows installer workflow: removed unsupported `png/jpg/jpeg` context-menu checks so CI matches actual supported formats (PDF/DOCX/PPTX/TXT).
+
 ## [1.0.0] - 2026-12-30
 
 ### Added

@@ -14,7 +14,7 @@ internet, login or administrator rights.
 
 ## Download
 
-[![Download AnyMD for Windows](docs/download-button.svg)](https://github.com/agarwaljay716/AnyMD-Desktop/releases/latest/download/AnyMD-Setup-1.0.0.exe)
+[![Download AnyMD for Windows](docs/download-button.svg)](https://github.com/agarwaljay716/AnyMD-Desktop/releases/latest/download/AnyMD-Setup-1.1.0.exe)
 
 **New to GitHub?** You only need the green button above. You do not need an account, and you can ignore the files and code on this page.
 
@@ -24,7 +24,7 @@ The pictures below are simple illustrations, so your screen may look a little di
 
 If your browser says the file is not commonly downloaded, choose **Keep**.
 
-![Double-click AnyMD-Setup-1.0.0.exe in the Downloads folder](docs/step-1-run.svg)
+![Double-click AnyMD-Setup-1.1.0.exe in the Downloads folder](docs/step-1-run.svg)
 
 ### Step 2: Allow it to run
 
@@ -81,7 +81,7 @@ flowchart LR
 2. Double-click **`build.bat`**. If Windows shows "Windows protected your PC",
    choose **More info**, then **Run anyway**.
 3. Wait for "Finished". The `release` folder opens with
-   **`AnyMD-Setup-1.0.0.exe`** inside.
+   **`AnyMD-Setup-1.1.0.exe`** inside.
 
 You need an internet connection for the build. The script does the rest:
 
@@ -106,7 +106,7 @@ entries, uninstalls it and checks that the entries are gone.
 
 ## 2. Install and use
 
-1. Run `AnyMD-Setup-1.0.0.exe`.
+1. Run `AnyMD-Setup-1.1.0.exe`.
 2. Right-click a supported file and choose **Convert to Markdown with AnyMD**.
    On Windows 11 it is under **Show more options** (or press Shift+F10).
 3. A message in the corner shows the result, with links to the file and folder.
@@ -150,7 +150,7 @@ The automatic tests cannot click in Explorer, so check this by hand once:
 
 ## 4. Share
 
-Send people only `AnyMD-Setup-1.0.0.exe`. They do not need Python.
+Send people only `AnyMD-Setup-1.1.0.exe`. They do not need Python.
 
 - **Windows warning:** the installer is not signed, so SmartScreen may show
   "Windows protected your PC". People can choose **More info**, then **Run

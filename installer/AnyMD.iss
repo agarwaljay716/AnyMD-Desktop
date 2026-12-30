@@ -1,7 +1,7 @@
 ; Inno Setup script for AnyMD Desktop. build.bat calls it with /DAppVersion=x.y.z
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 #define AppExe "AnyMD.exe"
 
